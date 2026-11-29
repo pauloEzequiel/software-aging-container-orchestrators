@@ -1,0 +1,13 @@
+Host client-jmeter
+  HostName 192.168.121.205
+  User vagrant
+  Port 22
+  UserKnownHostsFile /dev/null
+  StrictHostKeyChecking no
+  PasswordAuthentication no
+  IdentityFile "/home/paulo-ezequiel/Documentos/Experimentos/Docker Swarm/.vagrant/machines/client-jmeter/libvirt/private_key"
+  IdentitiesOnly yes
+  LogLevel FATAL
+  PubkeyAcceptedKeyTypes +ssh-rsa
+  HostKeyAlgorithms +ssh-rsa
+

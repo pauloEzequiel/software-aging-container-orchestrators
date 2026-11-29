@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  nginx:
+    image: nginx:1.16.1
+    deploy:
+      replicas: ${REPLICAS:-150}
+      restart_policy:
+        condition: on-failure
+      placement:
+        constraints: []
+    ports:
+      - "8081:80"
+    networks:
+      - app-net
+
+networks:
+  app-net:

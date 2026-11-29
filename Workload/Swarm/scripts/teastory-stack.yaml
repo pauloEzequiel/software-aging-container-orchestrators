@@ -1,0 +1,124 @@
+version: '3.8'
+
+services:
+  registry:
+    image: descartesresearch/teastore-registry
+    networks:
+      - teastore-net
+    environment:
+      - HOST_NAME=registry
+      - SERVICE_PORT=8080
+    ports:
+      - "10000:8080"
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+
+  db:
+    image: descartesresearch/teastore-db
+    networks:
+      - teastore-net
+    ports:
+      - "3306:3306"
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+
+  persistence:
+    image: descartesresearch/teastore-persistence
+    networks:
+      - teastore-net
+    environment:
+      - REGISTRY_HOST=registry
+      - REGISTRY_PORT=8080
+      - DB_HOST=db
+      - DB_PORT=3306
+      - HOST_NAME=persistence
+      - SERVICE_PORT=8080
+    ports:
+      - "1111:8080"
+    depends_on:
+      - registry
+      - db
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+
+  auth:
+    image: descartesresearch/teastore-auth
+    networks:
+      - teastore-net
+    environment:
+      - REGISTRY_HOST=registry
+      - REGISTRY_PORT=8080
+      - HOST_NAME=auth
+      - SERVICE_PORT=8080
+    ports:
+      - "2222:8080"
+    depends_on:
+      - registry
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+
+  recommender:
+    image: descartesresearch/teastore-recommender
+    networks:
+      - teastore-net
+    environment:
+      - REGISTRY_HOST=registry
+      - REGISTRY_PORT=8080
+      - HOST_NAME=recommender
+      - SERVICE_PORT=8080
+    ports:
+      - "3333:8080"
+    depends_on:
+      - registry
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+
+  image:
+    image: descartesresearch/teastore-image
+    networks:
+      - teastore-net
+    environment:
+      - REGISTRY_HOST=registry
+      - REGISTRY_PORT=8080
+      - HOST_NAME=image
+      - SERVICE_PORT=8080
+    ports:
+      - "4444:8080"
+    depends_on:
+      - registry
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+
+  webui:
+    image: descartesresearch/teastore-webui
+    networks:
+      - teastore-net
+    environment:
+      - REGISTRY_HOST=registry
+      - REGISTRY_PORT=8080
+      - HOST_NAME=webui
+      - SERVICE_PORT=8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      - registry
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+
+networks:
+  teastore-net:
+    external: true

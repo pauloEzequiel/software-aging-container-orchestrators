@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7.2-alpine
+    deploy:
+      replicas: ${REPLICAS:-1}
+      restart_policy:
+        condition: on-failure
+    ports:
+      - "6379:6379"
+    networks:
+      - app-net
+
+networks:
+  app-net:
+ 
