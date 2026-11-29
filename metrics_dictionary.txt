@@ -1,0 +1,57 @@
+CPU Metrics
+
+- cpu_usage: The aggregate metric. It represents the percentage of CPU time that is not in the "idle" state. In other words, it indicates how much the processor is working, regardless of the task.
+- usr: Indicates the time the CPU spends executing processes in user space.
+- nice: Indicates the time spent executing user processes whose priority has been adjusted.
+- sys: Indicates the time the CPU spends executing tasks in kernel space. This occurs when a process needs something that only the operating system can do, such as managing memory, reading/writing files, managing network connections, or controlling peripherals (system calls or syscalls).
+- iowait: Indicates the time the CPU remained idle while waiting for Input/Output (I/O) operations to complete.
+- soft: Indicates the time spent by the kernel processing software interrupts.
+
+Process Metrics
+
+- system: Time the CPU spends executing tasks in kernel mode (system calls, etc.).
+- cpu: Total processor utilization, expressed as a percentage of the time the CPU was not idle.
+- mem: Percentage of physical memory (RAM) in use by the process or system.
+- vmrss (Resident Set Size): The portion of virtual memory that is actually in physical RAM. It is the most accurate value for measuring the actual memory consumption of your process.
+- vsz (Virtual Size): The total size of the process's virtual memory.
+- thread: Total number of threads associated with the process or system at that moment.
+- swap: Values here indicate that the system ran out of physical RAM and started moving data to disk, which causes performance degradation.
+- kB_rd_s (Kilobytes read per second): Rate of data read from disk/storage per second.
+- kB_wr_s (Kilobytes written per second): Rate of data written to disk per second.
+- kB_ccwr_s (Kilobytes cancelled write per second): The amount of writes requested by the process but cancelled before actually being sent to the storage device.
+- iodelay: The time a process (or thread) spends waiting for I/O operations to complete.
+
+Memory Metrics
+
+- mem_total: The total amount of physical RAM available on the machine (or allocated to the VM).
+- mem_free: RAM that is completely empty, unused by both applications and the operating system. It is normal and expected for this value to drop, as the OS makes good use of this storage.
+- mem_available: Provides an estimate of how much memory is actually ready to be handed over to new processes or containers without the machine needing to use Swap. It is calculated by adding mem_free to the portion of buffer and cache memory that Linux can instantly discard if needed.
+- mem_usage: RAM actively consumed by running processes (the Docker daemon, your containers, system processes). It generally does not include cache.
+- mem_shared: Represents memory shared among multiple processes.
+- buffer: A relatively small portion of RAM used by the kernel to temporarily store metadata from disk operations (file information, permissions, directory blocks, etc.). It helps speed up write operations.
+- cached / mem_cache: Memory used by the Linux Page Cache. When a container reads or writes data to disk, Linux keeps a copy in RAM. If the data is requested again, it is read from memory (much faster) instead of disk. This is exactly why this metric rises over time on your Workers; Linux is optimizing performance. As mentioned earlier, if an application needs real RAM, Linux simply discards the oldest data from this cache.
+- swap: A file or partition on the hard disk that acts as an emergency "extension" of RAM.
+
+Pmap Metrics
+
+- Size: Total size of the virtual address space mapped by the process ("requested" memory).
+- KernelPageSize: Memory page size configured in the OS kernel (usually 4KB).
+- MMUPageSize: Memory page size managed by the hardware (Memory Management Unit).
+- Rss: (Resident Set Size) Absolute amount of physical memory (RAM) actually in use by the process.
+- Pss: (Proportional Set Size) Actual RAM usage, but proportionally dividing the cost of shared libraries among other processes.
+- Shared_Clean: Memory shared with other processes that has not been modified (can be cleared from RAM without data loss).
+- Shared_Dirty: Shared memory that has been modified (needs to be saved to disk/swap before being freed).
+- Private_Clean: Memory exclusive to the process that has not been modified (e.g., binary code read from disk).
+- Private_Dirty: Memory exclusive to the process that has been dynamically modified (e.g., variables and Heap; moves to Swap if RAM fills up).
+- Referenced: Amount of memory recently accessed or read by the process ("hot" memory).
+- Anonymous: Dynamically allocated memory that does not have a corresponding file on disk (e.g., Heap and Stack).
+- LazyFree: Memory that the process has released, but the kernel still keeps in RAM until it needs to use the space.
+- AnonHugePages: Anonymous memory that the kernel optimized by grouping into giant blocks (Huge Pages, usually 2MB) to improve performance.
+- ShmemPmdMapped: Shared memory mapped using Huge Pages optimization.
+- FilePmdMapped: Files mapped into memory using Huge Pages optimization.
+- Shared_Hugetlb: Shared memory explicitly allocated by the user in the special HugeTLB region.
+- Private_Hugetlb: Process-exclusive memory explicitly allocated in the special HugeTLB region.
+- Swap: Amount of memory (usually Private_Dirty or Anonymous) that the kernel was forced to move from RAM to the hard disk.
+- SwapPss: The same fair division calculation as Pss, but applied to memory currently in Swap.
+- Locked: Memory that the process explicitly locked in RAM (mlock), prohibiting the OS from sending it to Swap.
+- THPeligible: Flag indicating whether that memory region is eligible to receive automatic Transparent Huge Pages optimizations from the kernel.
